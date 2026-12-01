@@ -1,24 +1,33 @@
-if (room == rm_sala1) {
-	if (!pausado) {
-		if (keyboard_check_pressed(vk_escape)) pausar();
-	} else {
-		var _acao = "";
-		if (keyboard_check_pressed(vk_escape)) _acao = "continuar";
-		else if (keyboard_check_pressed(ord("R"))) _acao = "reiniciar";
-		else if (keyboard_check_pressed(ord("M"))) _acao = "menu";
-		else if (mouse_check_button_pressed(mb_left)) {
-			var _mx = device_mouse_x_to_gui(0);
-			var _my = device_mouse_y_to_gui(0);
-			var _bs = pausa_botoes();
-			for (var i = 0; i < array_length(_bs); i++) {
-				if (point_in_rectangle(_mx, _my, _bs[i].x1, _bs[i].y1, _bs[i].x2, _bs[i].y2)) { _acao = _bs[i].acao; break; }
-			}
-		}
-		if (_acao != "") executar_pausa(_acao);
+if (eh_sala_jogo(room)) {
+	if (keyboard_check_pressed(vk_escape) && (!instance_exists(obj_fase) || !obj_fase.saindo)) {
+		if (sprite_exists(global.foto_pausa)) sprite_delete(global.foto_pausa);
+		global.foto_pausa = sprite_create_from_surface(
+			application_surface, 0, 0,
+			surface_get_width(application_surface),
+			surface_get_height(application_surface),
+			false, false, 0, 0
+		);
+		global.sala_pausada = room;
+		room_persistent = true;
+		room_goto(rm_pause);
 	}
-}
-if (room == rm_gameover && keyboard_check_pressed(ord("R"))) {
+} else if (room == rm_pause) {
+	if (keyboard_check_pressed(vk_escape) && global.sala_pausada != noone) {
+		audio_play_sound(snd_menuclick, 1, false);
+		room_goto(global.sala_pausada);
+	} else if (keyboard_check_pressed(ord("R"))) {
+		audio_play_sound(snd_menuclick, 1, false);
+		limpar_pausa();
+		jogo_novo();
+		room_goto(rm_historia);
+	} else if (keyboard_check_pressed(ord("M"))) {
+		audio_play_sound(snd_menuclick, 1, false);
+		limpar_pausa();
+		room_goto(rm_menu);
+	}
+} else if (room == rm_gameover && keyboard_check_pressed(ord("R"))) {
 	audio_play_sound(snd_menuclick, 1, false);
+	limpar_pausa();
 	jogo_novo();
-	room_goto(rm_sala1);
+	room_goto(rm_historia);
 }

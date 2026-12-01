@@ -10,8 +10,8 @@
   "name":"obj_continue",
   "overriddenProperties":[],
   "parent":{
-    "name":"legado",
-    "path":"folders/Objects/legado.yy",
+    "name":"pause",
+    "path":"folders/Objects/menus/pause.yy",
   },
   "parentObjectId":null,
   "persistent":false,

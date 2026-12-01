@@ -1,6 +1,8 @@
-/// @description Insert description here
-// You can write your code in this editor
 audio_play_sound(snd_menuclick, 1, false);
-
-room_goto(rm_sala1);
-
+if (room == rm_pause && global.sala_pausada != noone) {
+	room_goto(global.sala_pausada);
+} else if (room == rm_historia && instance_exists(obj_historia)) {
+	obj_historia.avancar();
+} else {
+	room_goto(sala_do_capitulo(global.capitulo, global.sala));
+}

@@ -216,8 +216,26 @@ function sala_layout(_cap, _sala) {
 	}
 }
 
+function texto_final() {
+	return "A crianca de 4, de 8 e de 12 anos ainda vive em voce.\nMas os medos do passado nao definem quem voce e.\n\nVoce se aceitou.\n\nPONTOS: " + string(global.pontos) + "    RECORDE: " + string(global.recorde);
+}
+
+function limpar_pausa() {
+	if (global.sala_pausada != noone && room_exists(global.sala_pausada)) {
+		room_set_persistent(global.sala_pausada, false);
+	}
+	global.sala_pausada = noone;
+	if (sprite_exists(global.foto_pausa)) {
+		sprite_delete(global.foto_pausa);
+	}
+	global.foto_pausa = -1;
+}
+
 // Inicializacao (roda uma vez ao abrir o jogo)
 global.recorde = 0;
 global.pausado = false;
+global.sala_pausada = noone;
+global.foto_pausa = -1;
+global.sala_retorno_opcoes = rm_menu;
 jogo_novo();
 recorde_carregar();
