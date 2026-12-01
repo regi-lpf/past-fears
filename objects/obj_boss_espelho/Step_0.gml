@@ -4,6 +4,8 @@ if (vidas <= 0) {
 	audio_play_sound(snd_death, 1, false);
 	global.pontos += 600;
 	with (obj_tiro_inimigo) instance_destroy();
+	with (obj_fala_ruim) instance_destroy();
+	with (obj_clone) instance_destroy();
 	instance_destroy();
 	exit;
 }
@@ -47,7 +49,7 @@ timer_tiro--;
 if (timer_tiro <= 0) {
 	var _ang = point_direction(x, y, _px, _py);
 	for (var i = -1; i <= 1; i++) {
-		inimigo_atirar(x, y, _ang + i * 15, 3.5);
+		inimigo_falar(x, y, _ang + i * 15, 3);
 	}
 	timer_tiro = (_furioso ? 0.9 : 1.4) * _fps;
 }
@@ -61,4 +63,12 @@ if (_furioso) {
 		rot_radial += 13;
 		timer_radial = 3.5 * _fps;
 	}
+}
+
+timer_clone--;
+if (timer_clone <= 0) {
+	if (instance_number(obj_clone) < 2) {
+		instance_create_layer(x, y + 40, "Instances", obj_clone);
+	}
+	timer_clone = 8 * _fps;
 }

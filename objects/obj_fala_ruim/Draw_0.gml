@@ -1,0 +1,16 @@
+draw_set_font(ft_score);
+var _s = 0.3;
+var _w = string_width(texto) * _s + 16;
+var _h = string_height(texto) * _s + 10;
+draw_set_color(refletida ? make_color_rgb(150, 255, 255) : c_white);
+draw_roundrect(x - _w / 2, y - _h / 2, x + _w / 2, y + _h / 2, false);
+draw_triangle(x - 6, y + _h / 2 - 1, x + 4, y + _h / 2 - 1, x - 10, y + _h / 2 + 8, false);
+draw_set_color(c_black);
+draw_roundrect(x - _w / 2, y - _h / 2, x + _w / 2, y + _h / 2, true);
+draw_set_halign(fa_center);
+draw_set_valign(fa_middle);
+draw_set_color(refletida ? c_blue : c_red);
+draw_text_transformed(x, y, texto, _s, _s, 0);
+draw_set_halign(fa_left);
+draw_set_valign(fa_top);
+draw_set_color(c_white);
