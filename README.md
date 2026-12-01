@@ -10,12 +10,12 @@ O jogo acompanha uma criança enfrentando seus medos e traumas ao longo de três
 
 ### Estrutura da Partida
 
-- **3 capítulos**, cada um composto por **3 salas de combate aleatórias** (com posição inicial do jogador, obstáculos e objetivos/inimigos sorteados) seguidas por **1 sala de chefe**.
-- **Portas, transição e HUD persistente**: ao cumprir o objetivo da sala, a **porta (`obj_porta`)** na parede superior se abre com destaque luminoso; atravessá-la inicia um *fade* para a próxima sala. Ao entrar em cada sala, um banner anuncia a fase e o nível, e um painel persistente no topo da tela mostra a fase atual e o progresso do objetivo.
-- **Morte permanente (roguelike-lite)**: ao perder todos os corações, a partida termina em *Game Over* e recomeça do início.
+- **3 capítulos com 3 níveis cada** (Nível 1 introdutório, Nível 2 intermediário e Nível 3 com chefe — **9 salas no total**). Cada nível conta com um **layout próprio** de obstáculos (`sala_layout`, espelhado aleatoriamente) e ponto inicial variado do jogador livre de paredes.
+- **Portas, transição e HUD persistente**: ao cumprir o objetivo da sala, a **porta (`obj_porta`)** na parede superior se abre com destaque luminoso; atravessá-la inicia um *fade* para o próximo nível. Ao entrar em cada sala, um banner anuncia a fase e o nível, e um painel persistente no topo da tela mostra a fase atual e o progresso do objetivo.
+- **Game Over híbrido e morte permanente**: ao perder todos os corações, a partida termina em `rm_gameover` exibindo uma frase dramática específica da idade em que o jogador caiu, junto à pontuação, ao recorde e ao atalho `[R]` para tentar novamente.
 - **Vida com meios corações**: o HUD (`obj_health`) exibe corações cheios (`spr_heart`), meios corações (`spr_heart2`) e espaços vazios, permitindo ataques de `2.5` de dano (como as borrachas na Fase 2).
 - **Progressão (RPG-lite)**:
-  - Concluir uma sala normal restaura **1 coração** e concede pontos extras.
+  - Concluir um nível normal restaura **1 coração** e concede pontos extras.
   - Ao avançar de capítulo, a vida é totalmente restaurada e o jogador escolhe **1 entre 2 melhorias aleatórias**:
     - `+1 CORAÇÃO MÁXIMO` (até 6 corações)
     - `LANTERNA DISPARA MAIS RÁPIDO` (reduz *cooldown* dos ataques)
@@ -27,11 +27,11 @@ O jogo acompanha uma criança enfrentando seus medos e traumas ao longo de três
 
 ## Capítulos
 
-| Capítulo | Idade | Tema | Arma e Objetivo da Sala | Inimigos | Chefe |
+| Capítulo | Idade | Tema | Arma e Objetivo da Sala | Curva de Níveis (1 → 2 → 3 Chefe) | Chefe |
 | :--- | :---: | :--- | :--- | :--- | :--- |
-| **1** | 4 anos | **O Medo do Escuro** | **Lanterna (`obj_lanterna`)**: dispare tiros de luz para acender as **4 lanternas dos cantos**. Você pode arremessar sua lanterna (`3` de dano / abate imediato se vida ≤ 3) e pegar qualquer lanterna acesa com as mãos vazias (retirando-a do canto). Acender os 4 cantos ilumina a sala e abre a porta. | Fantasmas | **Monstro do Armário** (`obj_boss_armario`) — oculto nas sombras, revelado pela lanterna ou tiro/arremesso; atordoado ao bater na parede |
-| **2** | 8 anos | **O Medo da Escola** | **Lápis (`obj_lapis`) + Aviões de Papel (`obj_aviao_papel`)**: corte com o lápis e colete folhas (`obj_papel`) acumuladas entre as salas do capítulo para lançar aviões perfurantes. **Objetivo**: permanecer sobre os pontos de **questões (`obj_questao`)** até resolvê-las para abrir a porta. | Símbolos matemáticos (`+`, `-`, `x`, `/`, alto *knockback*, soltam papel) e Borrachas (`2.5` de dano) | **A Prova** (`obj_boss_prova`) — dispara leques de projéteis e invoca símbolos matemáticos |
-| **3** | 12 anos | **O Reflexo** | **Escudo de Espelho (`obj_escudo`)**: lance o escudo e chame-o de volta (`Clique Esquerdo`), ou apare (*parry*) xingamentos (`Clique Direito`) para refleti-los de volta com dano alto. **Objetivo**: quebrar todos os **espelhos escuros (`obj_espelho_spawner`)** para abrir a porta. | **Clones malignos (`obj_clone`)** (imitam 1.5s do seu movimento e dão *dash* com *stun*) e **Pais bravos (`obj_pai_bravo`)** (surgem, disparam balões de *grawlix* `obj_fala_ruim` e somem) | **Ele Mesmo** (`obj_boss_espelho`) — movimentação espelhada, dispara falas rebatíveis, rajadas radiais e invoca clones |
+| **1** | 4 anos | **O Medo do Escuro** | **Lanterna (`obj_lanterna`)**: dispare tiros de luz para acender as **4 lanternas dos cantos**. Você pode arremessar sua lanterna (`3` de dano / abate imediato se vida ≤ 3) e pegar qualquer lanterna acesa com as mãos vazias (retirando-a do canto). Acender os 4 cantos ilumina a sala e abre a porta. | Nível 1: fantasmas · Nível 2: fantasmas + sombras mais rápidas · Nível 3: chefe + fantasmas/sombras | **Monstro do Armário** (`obj_boss_armario`) — oculto nas sombras, revelado pela lanterna ou tiro/arremesso; atordoado ao bater na parede |
+| **2** | 8 anos | **O Medo da Escola** | **Lápis (`obj_lapis`) + Aviões de Papel (`obj_aviao_papel`)**: corte com o lápis e colete folhas (`obj_papel`) acumuladas entre as salas do capítulo para lançar aviões perfurantes. **Objetivo**: permanecer sobre os pontos de **questões (`obj_questao`)** até resolvê-las para abrir a porta. | Nível 1: símbolos matemáticos (`+`, `-`, `x`, `/`, alto *knockback*, soltam papel) + 3 questões · Nível 2: símbolos + borrachas (`2.5` de dano) + 4 questões · Nível 3: chefe + símbolos/borrachas | **A Prova** (`obj_boss_prova`) — dispara leques de projéteis e invoca símbolos matemáticos |
+| **3** | 12 anos | **O Reflexo** | **Escudo de Espelho (`obj_escudo`)**: lance o escudo e chame-o de volta (`Clique Esquerdo`), ou apare (*parry*) xingamentos (`Clique Direito`) para refleti-los de volta com dano alto. **Objetivo**: quebrar todos os **espelhos escuros (`obj_espelho_spawner`)** para abrir a porta. | Nível 1: 2 espelhos escuros (clones malignos `obj_clone` que imitam 1.5s do seu movimento e dão *dash* com *stun*) · Nível 2: 3 espelhos + pais bravos (`obj_pai_bravo`) com balões de *grawlix* (`obj_fala_ruim`) · Nível 3: chefe + clones e pais bravos | **Você Mesmo** (`obj_boss_espelho`) — movimentação espelhada, dispara falas rebatíveis, rajadas radiais e invoca clones |
 
 ---
 
@@ -44,12 +44,13 @@ O jogo acompanha uma criança enfrentando seus medos e traumas ao longo de três
 | `Clique Esquerdo` | Fase 1: atirar luz · Fase 2: riscar com o lápis · Fase 3: lançar / chamar escudo |
 | `Clique Direito` | Fase 1: arremessar lanterna · Fase 2: lançar avião de papel · Fase 3: aparar (*parry*) xingamentos |
 | `Q` | Arremessar lanterna (Fase 1) |
-| `ESC` | Pausar / continuar na própria sala |
+| `ESC` | Pausar / continuar na própria sala (overlay com botões clicáveis **Continuar**, **Reiniciar** e **Menu**) |
+| `R` | Reiniciar partida (no menu de pausa ou na tela de *Game Over*) |
 | `M` (pausado) | Voltar ao menu principal |
 | `ENTER` ou `ESPAÇO` | Avançar telas de história |
 | `1` ou `2` | Escolher melhoria entre capítulos |
 | `F` | Alternar tela cheia |
-| `K` *(modo debug `F6`)* | Concluir a sala atual e abrir a porta para testes |
+| `K` *(modo debug `F6`)* | Concluir o nível atual e abrir a porta para testes |
 
 ---
 
@@ -71,10 +72,10 @@ O jogo acompanha uma criança enfrentando seus medos e traumas ao longo de três
 
 ## Arquitetura do Projeto
 
-- **`scripts/scr_jogo/`**: estado global da partida (`global.papel`, `global.mult_dano`, etc.), definição dos capítulos, sistema de melhorias, `dano_player` / `dano_inimigo`, *grawlix*, barra de chefe e salvamento de recorde.
+- **`scripts/scr_jogo/`**: estado global da partida (`global.papel`, `global.mult_dano`, etc.), definição dos capítulos, `sala_inimigos` e `sala_layout` (3 níveis por capítulo), sistema de melhorias, `dano_player` / `dano_inimigo`, *grawlix*, barra de chefe e salvamento de recorde.
 - **`scripts/move_state/` e `scripts/get_input/`**: leitura de controles, movimentação 8 direções com *knockback* e colisão com paredes (`obj_wall` / `obj_wall1`).
-- **`objects/obj_fase/` e `objects/obj_porta/`**: controlador da arena (`rm_sala1`), posicionamento variado do jogador, geração de obstáculos/objetivos, banners e HUD persistente, *fade* e porta de saída.
-- **`objects/obj_game/`**: controle de pausa na própria sala (captura de `application_surface`), áudio ambiente, *Game Over* e exibição de recorde.
+- **`objects/obj_fase/` e `objects/obj_porta/`**: controlador da arena (`rm_sala1`), posicionamento variado do jogador, geração de layouts/objetivos, banners e HUD persistente, *fade* e porta de saída.
+- **`objects/obj_game/`**: controle de pausa na própria sala (overlay com `spr_pause_title`, botões **Continuar** / **Reiniciar** / **Menu** e captura de `application_surface`), áudio ambiente, tela de *Game Over* híbrida e exibição de recorde.
 - **`objects/obj_player/` e `objects/obj_health/`**: protagonista (arma por capítulo, *stun*, histórico de 1.5s para clones) e HUD com suporte a meios corações.
 - **Armas e mecânicas por fase**:
   - Fase 1: `obj_lanterna`, `obj_tiro_luz`, `obj_iluminacao`.
