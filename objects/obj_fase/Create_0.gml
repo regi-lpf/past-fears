@@ -2,9 +2,7 @@ var _fps = game_get_speed(gamespeed_fps);
 dados = capitulo_dados(global.capitulo);
 global.idade = dados.idade;
 eh_sala_boss = (global.sala > SALAS_POR_CAPITULO);
-estado = "historia";
-timer = 0;
-opcoes_upgrade = [];
+estado = "combate";
 cantos = [[96, 96], [1184, 96], [96, 608], [1184, 608]];
 lista_inimigos = sala_inimigos(global.capitulo, global.sala);
 timer_spawn = 7 * _fps;
@@ -16,12 +14,10 @@ banner_timer = 0;
 banner_titulo = "";
 banner_sub = "";
 
-var _lay = layer_get_id("Background");
-if (_lay != -1) {
-	layer_background_blend(layer_background_get_id(_lay), dados.cor_fundo);
+porta = instance_find(obj_porta, 0);
+if (!instance_exists(porta)) {
+	porta = instance_create_layer(room_width * 0.5, 40, "Instances", obj_porta);
 }
-
-porta = instance_create_layer(room_width * 0.5, 40, "Instances", obj_porta);
 
 ponto_livre = function() {
 	repeat (50) {
@@ -46,18 +42,6 @@ ponto_espacado = function(_pts, _sep) {
 	return ponto_livre();
 }
 
-gerar_layout = function() {
-	var _rects = sala_layout(global.capitulo, global.sala);
-	var _esp = (irandom(1) == 1);
-	for (var i = 0; i < array_length(_rects); i++) {
-		var _r = _rects[i];
-		var _x = _esp ? (room_width - _r[0] - _r[2]) : _r[0];
-		var _w = instance_create_layer(_x, _r[1], "Instances", obj_wall);
-		_w.image_xscale = _r[2] / 20;
-		_w.image_yscale = _r[3] / 20;
-	}
-}
-
 mostrar_banner = function(_t, _s) {
 	banner_titulo = _t;
 	banner_sub = _s;
@@ -68,11 +52,9 @@ tipo_aleatorio = function() {
 	return lista_inimigos[irandom(array_length(lista_inimigos) - 1)];
 }
 
-spawn_inimigo = function(_tipo) {
+spawn_inimigo = function(_obj) {
 	var _p = ponto_livre();
-	var _e = instance_create_layer(_p[0], _p[1], "Instances", obj_enemy_ghost);
-	with (_e) configurar(_tipo);
-	return _e;
+	return instance_create_layer(_p[0], _p[1], "Instances", _obj);
 }
 
 cantos_acesos = function() {
@@ -98,7 +80,6 @@ questoes_resolvidas = function() {
 iniciar_combate = function() {
 	estado = "combate";
 	global.congelado = false;
-	global.mostrar_historia = false;
 	var _sub = eh_sala_boss ? ("NIVEL 3 - CHEFE: " + dados.boss_nome) : ("NIVEL " + string(global.sala) + " DE " + string(SALAS_POR_CAPITULO + 1));
 	mostrar_banner("FASE " + string(global.capitulo) + " - " + dados.titulo_curto, _sub);
 	if (global.capitulo == 1) {
@@ -184,23 +165,16 @@ proxima_sala = function() {
 			global.capitulo = 3;
 			global.final = true;
 			recorde_salvar();
-			estado = "historia";
-			global.congelado = true;
-			opcoes_upgrade = [];
-			saindo = false;
-			fade_alpha = 0;
 			if (instance_exists(porta)) porta.aberta = false;
+			room_goto(rm_historia);
 			return;
 		}
 		global.life = global.vida_max;
 		global.upgrade_pendente = true;
-		global.mostrar_historia = true;
+		room_goto(rm_historia);
+		return;
 	}
-	room_restart();
-}
-
-texto_final = function() {
-	return "A crianca de 4, de 8 e de 12 anos ainda vive em voce.\nMas os medos do passado nao definem quem voce e.\n\nVoce se aceitou.\n\nPONTOS: " + string(global.pontos) + "    RECORDE: " + string(global.recorde);
+	room_goto(sala_do_capitulo(global.capitulo, global.sala));
 }
 
 posicionar_player = function() {
@@ -231,15 +205,5 @@ posicionar_player = function() {
 	camera_set_view_pos(_cam, clamp(_px - _cw * 0.5, 0, room_width - _cw), clamp(_py - _ch * 0.5, 0, room_height - _ch));
 }
 
-gerar_layout();
 posicionar_player();
-
-if (global.mostrar_historia) {
-	estado = "historia";
-	global.congelado = true;
-	if (global.upgrade_pendente) {
-		opcoes_upgrade = upgrades_sortear();
-	}
-} else {
-	iniciar_combate();
-}
+iniciar_combate();

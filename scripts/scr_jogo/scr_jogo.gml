@@ -19,7 +19,6 @@ function jogo_novo() {
 	global.mult_luz = 1;
 	global.mult_dano = 1;
 	global.bonus_vel = 0;
-	global.mostrar_historia = true;
 	global.upgrade_pendente = false;
 	global.final = false;
 	global.congelado = false;
@@ -36,9 +35,6 @@ function capitulo_dados(_cap) {
 				boss_nome: "MONSTRO DO ARMARIO",
 				texto: "Toda noite, quando a luz do corredor se apaga,\nas sombras do quarto ganham vida.\n\nACENDA AS 4 LANTERNAS DOS CANTOS COM TIROS DE LUZ.\nMOUSE ESQ: atirar luz    Q / MOUSE DIR: arremessar lanterna\nCom as maos vazias, pegue qualquer lanterna acesa.",
 				escuridao: 0.95,
-				cor_fundo: c_white,
-				tipos: ["fantasma"],
-				inimigos_base: 3,
 				boss: obj_boss_armario
 			};
 		case 2:
@@ -49,9 +45,6 @@ function capitulo_dados(_cap) {
 				boss_nome: "A PROVA",
 				texto: "As luzes do quarto ja nao assustam mais.\nAgora o monstro sao as notas vermelhas e as brigas la fora.\n\nFIQUE SOBRE AS QUESTOES PARA RESOLVE-LAS.\nMOUSE ESQ: riscar com o lapis    MOUSE DIR: aviao de papel\nSimbolos derrotados soltam folhas de papel.",
 				escuridao: 0,
-				cor_fundo: make_color_rgb(190, 205, 255),
-				tipos: ["nota", "nota", "borracha"],
-				inimigos_base: 4,
 				boss: obj_boss_prova
 			};
 		default:
@@ -62,9 +55,6 @@ function capitulo_dados(_cap) {
 				boss_nome: "VOCE MESMO",
 				texto: "O espelho virou um inimigo, e as vozes de casa nao param.\nVoce mesmo parece estar contra voce.\n\nQUEBRE OS ESPELHOS ESCUROS.\nMOUSE ESQ: lancar/chamar escudo    MOUSE DIR: aparar xingamentos",
 				escuridao: 0,
-				cor_fundo: make_color_rgb(200, 160, 230),
-				tipos: ["clone"],
-				inimigos_base: 0,
 				boss: obj_boss_espelho
 			};
 	}
@@ -182,37 +172,35 @@ function desenha_barra_boss(_nome, _vidas, _max) {
 	draw_set_halign(fa_left);
 }
 
+function sala_do_capitulo(_cap, _sala) {
+	var _salas = [
+		[rm_cap1_1, rm_cap1_2, rm_cap1_boss],
+		[rm_cap2_1, rm_cap2_2, rm_cap2_boss],
+		[rm_cap3_1, rm_cap3_2, rm_cap3_boss]
+	];
+	return _salas[clamp(_cap, 1, 3) - 1][clamp(_sala, 1, 3) - 1];
+}
+
+function eh_sala_jogo(_rm) {
+	return (
+		_rm == rm_cap1_1 || _rm == rm_cap1_2 || _rm == rm_cap1_boss ||
+		_rm == rm_cap2_1 || _rm == rm_cap2_2 || _rm == rm_cap2_boss ||
+		_rm == rm_cap3_1 || _rm == rm_cap3_2 || _rm == rm_cap3_boss ||
+		_rm == rm_sala1
+	);
+}
+
 function sala_inimigos(_cap, _sala) {
 	var _boss = (_sala > SALAS_POR_CAPITULO);
 	switch (_cap) {
 		case 1:
-			if (_boss) return ["fantasma", "sombra"];
-			return (_sala == 1) ? ["fantasma", "fantasma", "fantasma"] : ["fantasma", "fantasma", "sombra", "sombra"];
+			if (_boss) return [obj_enemy_ghost, obj_enemy_sombra];
+			return (_sala == 1) ? [obj_enemy_ghost, obj_enemy_ghost, obj_enemy_ghost] : [obj_enemy_ghost, obj_enemy_ghost, obj_enemy_sombra, obj_enemy_sombra];
 		case 2:
-			if (_boss) return ["nota", "borracha"];
-			return (_sala == 1) ? ["nota", "nota", "nota"] : ["nota", "nota", "borracha", "borracha"];
+			if (_boss) return [obj_enemy_simbolo, obj_enemy_borracha];
+			return (_sala == 1) ? [obj_enemy_simbolo, obj_enemy_simbolo, obj_enemy_simbolo] : [obj_enemy_simbolo, obj_enemy_simbolo, obj_enemy_borracha, obj_enemy_borracha];
 		default:
 			return [];
-	}
-}
-
-// Retangulos [x, y, largura, altura] em pixels (obj_wall usa Sprite30 20x20, origem 0,0)
-// Zonas livres garantidas: porta (x 540-740, y < 220) e cantos (raio ~150)
-function sala_layout(_cap, _sala) {
-	var _boss = (_sala > SALAS_POR_CAPITULO);
-	switch (_cap) {
-		case 1:
-			if (_boss) return [[300, 300, 40, 160], [940, 300, 40, 160]];
-			if (_sala == 1) return [[360, 240, 60, 60], [860, 240, 60, 60], [360, 460, 60, 60], [860, 460, 60, 60]];
-			return [[520, 320, 240, 100], [260, 400, 60, 140], [960, 400, 60, 140]];
-		case 2:
-			if (_boss) return [[340, 440, 100, 40], [840, 440, 100, 40]];
-			if (_sala == 1) return [[300, 300, 120, 40], [580, 300, 120, 40], [860, 300, 120, 40], [300, 460, 120, 40], [580, 460, 120, 40], [860, 460, 120, 40]];
-			return [[260, 260, 200, 40], [260, 260, 40, 180], [820, 460, 200, 40], [980, 320, 40, 180]];
-		default:
-			if (_boss) return [[240, 340, 60, 60], [980, 340, 60, 60]];
-			if (_sala == 1) return [[420, 180, 40, 200], [820, 320, 40, 200]];
-			return [[600, 300, 80, 120], [400, 500, 160, 40], [720, 500, 160, 40]];
 	}
 }
 
