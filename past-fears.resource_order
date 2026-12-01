@@ -15,6 +15,7 @@
     {"name":"room","order":3,"path":"folders/Sprites/room.yy",},
   ],
   "ResourceOrderSettings":[
+    {"name":"ft_historia","order":1,"path":"fonts/ft_historia/ft_historia.yy",},
     {"name":"obj_boss_armario","order":14,"path":"objects/obj_boss_armario/obj_boss_armario.yy",},
     {"name":"obj_enemy_eraser","order":12,"path":"objects/obj_enemy_eraser/obj_enemy_eraser.yy",},
     {"name":"obj_enemy_ghost","order":7,"path":"objects/obj_enemy_ghost/obj_enemy_ghost.yy",},

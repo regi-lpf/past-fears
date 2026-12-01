@@ -1,7 +1,7 @@
 var _w = display_get_gui_width();
 var _h = display_get_gui_height();
 
-draw_set_font(ft_score);
+draw_set_font(ft_historia);
 draw_set_halign(fa_center);
 
 var _tit = global.final ? "FIM - EU ME ACEITO" : dados.titulo;

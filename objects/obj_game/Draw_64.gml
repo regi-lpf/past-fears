@@ -2,10 +2,10 @@ var _w = display_get_gui_width();
 var _h = display_get_gui_height();
 
 if (room == rm_gameover) {
-	var _frases = ["O escuro venceu esta noite...", "A pressao foi grande demais...", "As vozes falaram mais alto..."];
+	var _frases = ["O escuro venceu esta noite...", "A pressão foi grande demais...", "As vozes falaram mais alto..."];
 	var _f = _frases[clamp(global.capitulo, 1, 3) - 1];
 	draw_set_alpha(1);
-	draw_set_font(ft_score);
+	draw_set_font(ft_historia);
 	draw_set_halign(fa_center);
 	draw_set_valign(fa_middle);
 	draw_set_color(c_ltgray);
