@@ -1,7 +1,4 @@
-mask_index = spr_enemy_ghost;
-cor = make_color_rgb(90, 40, 130);
-image_blend = cor;
-image_alpha = 0.85;
+image_alpha = 0.9;
 vidas = 2;
 flash = 0;
 estado = "vagando";

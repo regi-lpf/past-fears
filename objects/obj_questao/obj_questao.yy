@@ -31,7 +31,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_questao",
+    "path":"sprites/spr_questao/spr_questao.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

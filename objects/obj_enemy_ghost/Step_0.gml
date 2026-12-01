@@ -8,7 +8,6 @@ if (vidas <= 0) {
 	exit;
 }
 
-// Gatilho de agro baseado na distância até o player
 if (instance_exists(obj_player)) {
 	var _dist_player = point_distance(x, y, obj_player.x, obj_player.y);
 	if (_dist_player < raio_visao) {
@@ -19,17 +18,9 @@ if (instance_exists(obj_player)) {
 }
 
 estado();
-if (flash > 0) { flash--; image_blend = c_white; } else image_blend = cor_base;
 
-if (atira && instance_exists(obj_player)) {
-	timer_tiro--;
-	if (timer_tiro <= 0) {
-		if (point_distance(x, y, obj_player.x, obj_player.y) < 420) {
-			inimigo_atirar(x, y, point_direction(x, y, obj_player.x, obj_player.y), 3);
-		}
-		timer_tiro = 2.5 * game_get_speed(gamespeed_fps);
-	}
-}
+image_blend = (flash > 0) ? c_red : c_white;
+if (flash > 0) flash--;
 
 x = clamp(x, 80, 1200);
 y = clamp(y, 80, 624);

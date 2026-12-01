@@ -5,6 +5,9 @@ if (vidas <= 0) {
 	exit;
 }
 if (flash > 0) flash--;
+image_index = (vidas < 4) ? 1 : 0;
+image_blend = (flash > 0) ? c_red : c_white;
+
 timer--;
 if (timer <= 0) {
 	if (instance_number(obj_clone) < 4) {

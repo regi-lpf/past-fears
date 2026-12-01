@@ -27,7 +27,7 @@ _ty = clamp(_ty, AREA_Y1, AREA_Y2);
 x = lerp(x, _tx, 0.04);
 y = lerp(y, _ty, 0.04);
 
-if (_px != x) image_xscale = 3 * sign(_px - x);
+if (_px != x) image_xscale = sign(_px - x);
 
 var _t = instance_place(x, y, obj_tiro_luz);
 if (_t != noone) {
@@ -38,7 +38,7 @@ if (_t != noone) {
 	audio_play_sound(snd_hit, 1, false);
 }
 if (flash > 0) flash--;
-image_blend = (flash > 0) ? c_white : cor_base;
+image_blend = (flash > 0) ? c_red : c_white;
 
 if (place_meeting(x, y, obj_player)) {
 	dano_player(x, y, 8);

@@ -31,8 +31,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_tiro_luz",
-    "path":"sprites/spr_tiro_luz/spr_tiro_luz.yy",
+    "name":"spr_tiro_inimigo",
+    "path":"sprites/spr_tiro_inimigo/spr_tiro_inimigo.yy",
   },
   "spriteMaskId":null,
   "visible":true,

@@ -3,6 +3,8 @@ if (cd_lancar > 0) cd_lancar--;
 if (cd_chamar > 0) cd_chamar--;
 if (parry_timer > 0) parry_timer--;
 if (parry_cd > 0) parry_cd--;
+image_speed = 0;
+image_index = (parry_timer > 0) ? 1 : 0;
 if (!instance_exists(obj_player)) exit;
 var _pode = obj_player.pode_agir;
 var _clique = _pode && mouse_check_button_pressed(mb_left);

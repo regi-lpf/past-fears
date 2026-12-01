@@ -55,5 +55,5 @@ switch (estado) {
 	break;
 }
 
-image_blend = (flash > 0 || estado == "preparando") ? c_white : cor;
+image_blend = (flash > 0 || estado == "preparando") ? c_red : c_white;
 if (_p.x != x) image_xscale = sign(_p.x - x);

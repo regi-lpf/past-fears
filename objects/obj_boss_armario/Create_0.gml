@@ -1,16 +1,15 @@
 var _fps = game_get_speed(gamespeed_fps);
 
-sprite_index = spr_enemy_ghost;
-nome = "MONSTRO DO ARMARIO";
-
 vidas_max = 12;
 vidas = vidas_max;
+nome = "MONSTRO DO ARMARIO";
 
-// Visual provisório: sombra gigante e distorcida
-image_xscale = 3;
-image_yscale = 3;
-image_blend = c_dkgray;
-image_alpha = 0.25;
+image_speed = 0;
+image_index = 0;
+image_xscale = 1;
+image_yscale = 1;
+image_blend = c_white;
+image_alpha = 0.45;
 
 // Estados: "escondido", "revelado", "investida", "atordoado"
 estado = "escondido";

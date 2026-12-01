@@ -27,6 +27,7 @@ if (_t != noone) {
 	audio_play_sound(snd_hit, 1, false);
 }
 if (flash > 0) flash--;
+image_blend = (flash > 0) ? c_red : c_white;
 
 if (instance_exists(obj_player) && place_meeting(x, y, obj_player)) {
 	dano_player(x, y, 8);
@@ -45,12 +46,11 @@ if (timer_tiro <= 0) {
 
 timer_invoca--;
 if (timer_invoca <= 0) {
-	if (instance_number(obj_enemy_ghost) < 4) {
+	if (instance_number(obj_enemy_simbolo) < 4) {
 		repeat (2) {
 			var _ex = clamp(x + irandom_range(-140, 140), AREA_X1, AREA_X2);
 			var _ey = min(bbox_bottom + 60, AREA_Y2);
-			var _e = instance_create_layer(_ex, _ey, "Instances", obj_enemy_ghost);
-			with (_e) configurar("nota");
+			instance_create_layer(_ex, _ey, "Instances", obj_enemy_simbolo);
 		}
 	}
 	timer_invoca = 7 * _fps;

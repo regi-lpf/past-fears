@@ -1,3 +1,4 @@
+image_index = resolvido ? 1 : 0;
 if (resolvido || !instance_exists(obj_player)) exit;
 if (point_distance(x, y, obj_player.x, obj_player.y + 8) < raio) {
 	progresso++;

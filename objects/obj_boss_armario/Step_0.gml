@@ -30,8 +30,9 @@ if (instance_exists(obj_player)) {
 // Máquina de Estados
 switch (estado) {
 	case "escondido":
-		image_alpha = lerp(image_alpha, 0.2, 0.1);
-		image_blend = c_dkgray;
+		image_index = 0;
+		image_alpha = _iluminado_pela_lanterna ? 0.75 : lerp(image_alpha, 0.35, 0.1);
+		image_blend = c_white;
 		
 		// Anda erraticamente pela sala
 		if (point_distance(x, y, destino_x, destino_y) < 24) {
@@ -45,7 +46,6 @@ switch (estado) {
 		// Se ficar sob a luz da lanterna por 0.6s, é revelado
 		if (_iluminado_pela_lanterna) {
 			tempo_exposicao_lanterna++;
-			image_alpha = 0.55;
 			if (tempo_exposicao_lanterna >= 0.6 * _fps) {
 				estado = "revelado";
 				timer_estado = 1.0 * _fps;
@@ -59,6 +59,7 @@ switch (estado) {
 	
 	case "revelado":
 		// Fica totalmente visível e vulnerável antes de dar o bote
+		image_index = 1;
 		image_alpha = 1;
 		image_blend = c_white;
 		timer_estado--;
@@ -73,8 +74,9 @@ switch (estado) {
 	break;
 	
 	case "investida":
+		image_index = 1;
 		image_alpha = 1;
-		image_blend = c_red;
+		image_blend = c_white;
 		
 		var _nx = x + lengthdir_x(spd_investida, dir_investida);
 		var _ny = y + lengthdir_y(spd_investida, dir_investida);
@@ -94,8 +96,9 @@ switch (estado) {
 	break;
 	
 	case "atordoado":
+		image_index = 2;
 		image_alpha = 1;
-		image_blend = c_aqua;
+		image_blend = c_white;
 		timer_estado--;
 		if (timer_estado <= 0) {
 			estado = "escondido";

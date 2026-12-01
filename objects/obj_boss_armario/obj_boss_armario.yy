@@ -33,7 +33,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_boss_armario",
+    "path":"sprites/spr_boss_armario/spr_boss_armario.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

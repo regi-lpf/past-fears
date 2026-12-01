@@ -31,4 +31,4 @@ switch (estado) {
 		if (image_alpha <= 0) instance_destroy();
 	break;
 }
-if (instance_exists(obj_player) && obj_player.x != x) image_xscale = 2.2 * sign(obj_player.x - x);
+if (instance_exists(obj_player) && obj_player.x != x) image_xscale = sign(obj_player.x - x);

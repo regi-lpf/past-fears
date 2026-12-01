@@ -1,4 +1,5 @@
 vida--;
+image_index = refletida ? 1 : 0;
 if (vida <= 0 || collision_point(x, y, obj_wall, false, true) != noone) {
 	instance_destroy();
 	exit;

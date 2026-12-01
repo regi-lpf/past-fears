@@ -1,12 +1,5 @@
 var _fps = game_get_speed(gamespeed_fps);
 
-sprite_index = spr_player_idle;
-mask_index = spr_enemy_ghost;
-cor_base = make_color_rgb(170, 110, 230);
-image_blend = cor_base;
-image_xscale = 3;
-image_yscale = 3;
-
 vidas_max = 28;
 vidas = vidas_max;
 nome = "VOCE MESMO";

@@ -31,7 +31,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_boss_espelho",
+    "path":"sprites/spr_boss_espelho/spr_boss_espelho.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

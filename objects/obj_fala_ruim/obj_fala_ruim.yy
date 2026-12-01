@@ -31,7 +31,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_fala_ruim",
+    "path":"sprites/spr_fala_ruim/spr_fala_ruim.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }
