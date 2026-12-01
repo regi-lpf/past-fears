@@ -10,8 +10,8 @@
   "name":"obj_espelho_spawner",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"cenario",
+    "path":"folders/Objects/cenario.yy",
   },
   "parentObjectId":{"name":"obj_inimigo","path":"objects/obj_inimigo/obj_inimigo.yy",},
   "persistent":false,

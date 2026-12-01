@@ -10,8 +10,8 @@
   "name":"obj_porta",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"core",
+    "path":"folders/Objects/core.yy",
   },
   "parentObjectId":null,
   "persistent":false,

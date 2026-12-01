@@ -12,8 +12,8 @@
   "name":"obj_enemy_ghost",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"inimigos",
+    "path":"folders/Objects/inimigos.yy",
   },
   "parentObjectId":{"name":"obj_inimigo","path":"objects/obj_inimigo/obj_inimigo.yy",},
   "persistent":false,

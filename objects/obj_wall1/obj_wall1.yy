@@ -6,8 +6,8 @@
   "name":"obj_wall1",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"cenario",
+    "path":"folders/Objects/cenario.yy",
   },
   "parentObjectId":{"name":"obj_wall","path":"objects/obj_wall/obj_wall.yy",},
   "persistent":false,

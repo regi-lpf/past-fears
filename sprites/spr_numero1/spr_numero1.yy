@@ -26,8 +26,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Tile Sets",
-    "path":"folders/Tile Sets.yy",
+    "name":"legado",
+    "path":"folders/Sprites/legado.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -1,0 +1,4 @@
+# GameMaker Studio 2 cache, backups & local runtime settings
+*.yyp.bak
+*.yyz
+settings.ini

@@ -169,8 +169,8 @@
   ],
   "name":"rm_sala2",
   "parent":{
-    "name":"Rooms",
-    "path":"folders/Rooms.yy",
+    "name":"legado",
+    "path":"folders/Rooms/legado.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

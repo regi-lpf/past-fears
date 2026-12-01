@@ -10,8 +10,8 @@
   "name":"obj_pai_bravo",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"inimigos",
+    "path":"folders/Objects/inimigos.yy",
   },
   "parentObjectId":null,
   "persistent":false,

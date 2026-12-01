@@ -10,8 +10,8 @@
   "name":"obj_boss_espelho",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"chefes",
+    "path":"folders/Objects/chefes.yy",
   },
   "parentObjectId":{"name":"obj_inimigo","path":"objects/obj_inimigo/obj_inimigo.yy",},
   "persistent":false,

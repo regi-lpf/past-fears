@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Sprites",
-    "path":"folders/Sprites.yy",
+    "name":"legado",
+    "path":"folders/Sprites/legado.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

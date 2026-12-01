@@ -10,8 +10,8 @@
   "name":"obj_aviao_papel",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"armas",
+    "path":"folders/Objects/armas.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -6,8 +6,8 @@
   "name":"obj_tele2",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"legado",
+    "path":"folders/Objects/legado.yy",
   },
   "parentObjectId":null,
   "persistent":false,

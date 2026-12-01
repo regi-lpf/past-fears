@@ -11,8 +11,8 @@
   "name":"obj_enemy_eraser",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"legado",
+    "path":"folders/Objects/legado.yy",
   },
   "parentObjectId":null,
   "persistent":false,

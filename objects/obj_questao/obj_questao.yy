@@ -10,8 +10,8 @@
   "name":"obj_questao",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"cenario",
+    "path":"folders/Objects/cenario.yy",
   },
   "parentObjectId":null,
   "persistent":false,
