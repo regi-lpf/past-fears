@@ -1,4 +1,13 @@
+var _fps = game_get_speed(gamespeed_fps);
 var _ok = keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_space);
+if (banner_timer > 0) banner_timer--;
+if (clarear && instance_exists(obj_iluminacao)) obj_iluminacao.escuridao_alpha = max(0, obj_iluminacao.escuridao_alpha - 0.015);
+if (saindo) {
+	fade_alpha = min(1, fade_alpha + 1 / (0.35 * _fps));
+	if (fade_alpha >= 1) proxima_sala();
+	exit;
+}
+if (fade_alpha > 0) fade_alpha = max(0, fade_alpha - 1 / (0.35 * _fps));
 
 switch (estado) {
 	case "historia":
@@ -26,23 +35,31 @@ switch (estado) {
 	
 	case "combate":
 		if (debug_mode && keyboard_check_pressed(ord("K"))) {
-			with (obj_inimigo) instance_destroy();
+			concluir_sala();
+			break;
 		}
-		if (instance_number(obj_inimigo) <= 0) {
-			estado = "limpo";
-			timer = 0;
-			with (obj_tiro_inimigo) instance_destroy();
-			if (!eh_sala_boss) {
-				global.pontos += 50;
-				global.life = min(global.life + 1, global.vida_max);
+		if (!eh_sala_boss) {
+			timer_spawn--;
+			if (timer_spawn <= 0) {
+				if (global.capitulo <= 2 && instance_number(obj_enemy_ghost) < qtd_inimigos) {
+					spawn_inimigo(tipo_aleatorio());
+				}
+				timer_spawn = 7 * _fps;
+			}
+			if (global.capitulo == 3) {
+				timer_pai--;
+				if (timer_pai <= 0) {
+					if (instance_number(obj_pai_bravo) < 1 + (global.sala >= 3)) {
+						var _p = ponto_livre();
+						instance_create_layer(_p[0], _p[1], "Instances", obj_pai_bravo);
+					}
+					timer_pai = irandom_range(4, 6) * _fps;
+				}
 			}
 		}
+		if (objetivo_cumprido()) concluir_sala();
 	break;
 	
 	case "limpo":
-		timer++;
-		if (timer > 20 && _ok) {
-			proxima_sala();
-		}
 	break;
 }
