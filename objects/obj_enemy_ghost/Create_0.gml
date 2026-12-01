@@ -51,6 +51,16 @@ configurar = function(_tipo) {
 			dano = 2.5;
 			forca_kb = 6;
 		break;
+		case "sombra":
+			sprite_index = spr_enemy_ghost;
+			cor_base = make_color_rgb(110, 80, 170);
+			vidas = 3;
+			spd = 1.8;
+			escala = 2.2;
+			raio_visao = 240;
+			forca_kb = 8;
+			dano = 1;
+		break;
 		case "comentario":
 			sprite_index = spr_enemy_ghost;
 			cor_base = c_fuchsia;

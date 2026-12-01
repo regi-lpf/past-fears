@@ -38,23 +38,21 @@ switch (estado) {
 			concluir_sala();
 			break;
 		}
-		if (!eh_sala_boss) {
+		if (!eh_sala_boss && global.capitulo <= 2) {
 			timer_spawn--;
 			if (timer_spawn <= 0) {
-				if (global.capitulo <= 2 && instance_number(obj_enemy_ghost) < qtd_inimigos) {
-					spawn_inimigo(tipo_aleatorio());
-				}
+				if (array_length(lista_inimigos) > 0 && instance_number(obj_enemy_ghost) < array_length(lista_inimigos)) spawn_inimigo(tipo_aleatorio());
 				timer_spawn = 7 * _fps;
 			}
-			if (global.capitulo == 3) {
-				timer_pai--;
-				if (timer_pai <= 0) {
-					if (instance_number(obj_pai_bravo) < 1 + (global.sala >= 3)) {
-						var _p = ponto_livre();
-						instance_create_layer(_p[0], _p[1], "Instances", obj_pai_bravo);
-					}
-					timer_pai = irandom_range(4, 6) * _fps;
+		}
+		if (global.capitulo == 3 && global.sala >= 2) {
+			timer_pai--;
+			if (timer_pai <= 0) {
+				if (instance_number(obj_pai_bravo) < 1) {
+					var _p = ponto_livre();
+					instance_create_layer(_p[0], _p[1], "Instances", obj_pai_bravo);
 				}
+				timer_pai = (eh_sala_boss ? irandom_range(7, 9) : irandom_range(4, 6)) * _fps;
 			}
 		}
 		if (objetivo_cumprido()) concluir_sala();

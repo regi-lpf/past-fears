@@ -1,5 +1,5 @@
 // Past Fears - estado global da partida, dados dos capitulos e utilitarios
-#macro SALAS_POR_CAPITULO 3
+#macro SALAS_POR_CAPITULO 2
 #macro AREA_X1 96
 #macro AREA_Y1 96
 #macro AREA_X2 1184
@@ -180,6 +180,40 @@ function desenha_barra_boss(_nome, _vidas, _max) {
 	draw_set_font(ft_score); draw_set_halign(fa_center); draw_set_valign(fa_top);
 	draw_text_transformed(_w * 0.5, _y1 + 20, _nome, 0.4, 0.4, 0);
 	draw_set_halign(fa_left);
+}
+
+function sala_inimigos(_cap, _sala) {
+	var _boss = (_sala > SALAS_POR_CAPITULO);
+	switch (_cap) {
+		case 1:
+			if (_boss) return ["fantasma", "sombra"];
+			return (_sala == 1) ? ["fantasma", "fantasma", "fantasma"] : ["fantasma", "fantasma", "sombra", "sombra"];
+		case 2:
+			if (_boss) return ["nota", "borracha"];
+			return (_sala == 1) ? ["nota", "nota", "nota"] : ["nota", "nota", "borracha", "borracha"];
+		default:
+			return [];
+	}
+}
+
+// Retangulos [x, y, largura, altura] em pixels (obj_wall usa Sprite30 20x20, origem 0,0)
+// Zonas livres garantidas: porta (x 540-740, y < 220) e cantos (raio ~150)
+function sala_layout(_cap, _sala) {
+	var _boss = (_sala > SALAS_POR_CAPITULO);
+	switch (_cap) {
+		case 1:
+			if (_boss) return [[300, 300, 40, 160], [940, 300, 40, 160]];
+			if (_sala == 1) return [[360, 240, 60, 60], [860, 240, 60, 60], [360, 460, 60, 60], [860, 460, 60, 60]];
+			return [[520, 320, 240, 100], [260, 400, 60, 140], [960, 400, 60, 140]];
+		case 2:
+			if (_boss) return [[340, 440, 100, 40], [840, 440, 100, 40]];
+			if (_sala == 1) return [[300, 300, 120, 40], [580, 300, 120, 40], [860, 300, 120, 40], [300, 460, 120, 40], [580, 460, 120, 40], [860, 460, 120, 40]];
+			return [[260, 260, 200, 40], [260, 260, 40, 180], [820, 460, 200, 40], [980, 320, 40, 180]];
+		default:
+			if (_boss) return [[240, 340, 60, 60], [980, 340, 60, 60]];
+			if (_sala == 1) return [[420, 180, 40, 200], [820, 320, 40, 200]];
+			return [[600, 300, 80, 120], [400, 500, 160, 40], [720, 500, 160, 40]];
+	}
 }
 
 // Inicializacao (roda uma vez ao abrir o jogo)

@@ -6,7 +6,7 @@ estado = "historia";
 timer = 0;
 opcoes_upgrade = [];
 cantos = [[96, 96], [1184, 96], [96, 608], [1184, 608]];
-qtd_inimigos = dados.inimigos_base + (global.sala - 1) * 2;
+lista_inimigos = sala_inimigos(global.capitulo, global.sala);
 timer_spawn = 7 * _fps;
 timer_pai = 3 * _fps;
 clarear = false;
@@ -46,24 +46,15 @@ ponto_espacado = function(_pts, _sep) {
 	return ponto_livre();
 }
 
-gerar_obstaculos = function() {
-	if (eh_sala_boss) return;
-	repeat (irandom_range(2, 5)) {
-		var _ox = 160 + irandom(14) * 64;
-		var _oy = 128 + irandom(6) * 64;
-		if (instance_exists(obj_player) && point_distance(_ox + 30, _oy + 30, obj_player.x, obj_player.y) < 180) continue;
-		if (point_distance(_ox + 30, _oy + 30, room_width * 0.5, 100) < 140) continue;
-		var _perto_canto = false;
-		for (var i = 0; i < array_length(cantos); i++) {
-			if (point_distance(_ox + 30, _oy + 30, cantos[i][0], cantos[i][1]) < 120) {
-				_perto_canto = true;
-				break;
-			}
-		}
-		if (_perto_canto) continue;
-		var _w = instance_create_layer(_ox, _oy, "Instances", obj_wall);
-		_w.image_xscale = 3;
-		_w.image_yscale = 3;
+gerar_layout = function() {
+	var _rects = sala_layout(global.capitulo, global.sala);
+	var _esp = (irandom(1) == 1);
+	for (var i = 0; i < array_length(_rects); i++) {
+		var _r = _rects[i];
+		var _x = _esp ? (room_width - _r[0] - _r[2]) : _r[0];
+		var _w = instance_create_layer(_x, _r[1], "Instances", obj_wall);
+		_w.image_xscale = _r[2] / 20;
+		_w.image_yscale = _r[3] / 20;
 	}
 }
 
@@ -74,7 +65,7 @@ mostrar_banner = function(_t, _s) {
 }
 
 tipo_aleatorio = function() {
-	return dados.tipos[irandom(array_length(dados.tipos) - 1)];
+	return lista_inimigos[irandom(array_length(lista_inimigos) - 1)];
 }
 
 spawn_inimigo = function(_tipo) {
@@ -108,8 +99,7 @@ iniciar_combate = function() {
 	estado = "combate";
 	global.congelado = false;
 	global.mostrar_historia = false;
-	gerar_obstaculos();
-	var _sub = eh_sala_boss ? ("CHEFE: " + dados.boss_nome) : ("SALA " + string(global.sala) + " DE " + string(SALAS_POR_CAPITULO));
+	var _sub = eh_sala_boss ? ("NIVEL 3 - CHEFE: " + dados.boss_nome) : ("NIVEL " + string(global.sala) + " DE " + string(SALAS_POR_CAPITULO + 1));
 	mostrar_banner("FASE " + string(global.capitulo) + " - " + dados.titulo_curto, _sub);
 	if (global.capitulo == 1) {
 		for (var i = 0; i < 4; i++) {
@@ -117,31 +107,25 @@ iniciar_combate = function() {
 			_l.acesa = false;
 		}
 	}
+	for (var j = 0; j < array_length(lista_inimigos); j++) spawn_inimigo(lista_inimigos[j]);
 	if (eh_sala_boss) {
 		instance_create_layer(room_width * 0.5, 200, "Instances", dados.boss);
 		return;
 	}
-	switch (global.capitulo) {
-		case 1:
-			repeat (qtd_inimigos) spawn_inimigo(tipo_aleatorio());
-		break;
-		case 2:
-			var _pts = [];
-			repeat (global.sala >= 3 ? 4 : 3) {
-				var _p = ponto_espacado(_pts, 180);
-				array_push(_pts, _p);
-				instance_create_layer(_p[0], _p[1], "Instances", obj_questao);
-			}
-			repeat (qtd_inimigos) spawn_inimigo(tipo_aleatorio());
-		break;
-		default:
-			var _pts3 = [];
-			repeat (global.sala >= 2 ? 3 : 2) {
-				var _p3 = ponto_espacado(_pts3, 220);
-				array_push(_pts3, _p3);
-				instance_create_layer(_p3[0], _p3[1], "Instances", obj_espelho_spawner);
-			}
-		break;
+	if (global.capitulo == 2) {
+		var _pts = [];
+		repeat (global.sala >= 2 ? 4 : 3) {
+			var _p = ponto_espacado(_pts, 180);
+			array_push(_pts, _p);
+			instance_create_layer(_p[0], _p[1], "Instances", obj_questao);
+		}
+	} else if (global.capitulo == 3) {
+		var _pts3 = [];
+		repeat (global.sala >= 2 ? 3 : 2) {
+			var _p3 = ponto_espacado(_pts3, 220);
+			array_push(_pts3, _p3);
+			instance_create_layer(_p3[0], _p3[1], "Instances", obj_espelho_spawner);
+		}
 	}
 }
 
@@ -221,13 +205,17 @@ texto_final = function() {
 
 posicionar_player = function() {
 	if (!instance_exists(obj_player)) return;
-	var _px, _py;
-	if (eh_sala_boss) {
-		_px = irandom_range(160, 1120);
-		_py = irandom_range(460, 560);
-	} else {
-		_px = irandom_range(140, 1140);
-		_py = irandom_range(140, 560);
+	var _px = 640;
+	var _py = 500;
+	repeat (60) {
+		if (eh_sala_boss) {
+			_px = irandom_range(160, 1120);
+			_py = irandom_range(460, 580);
+		} else {
+			_px = irandom_range(140, 1140);
+			_py = irandom_range(240, 580);
+		}
+		if (collision_rectangle(_px - 24, _py - 24, _px + 24, _py + 24, obj_wall, false, true) == noone) break;
 	}
 	obj_player.x = _px;
 	obj_player.y = _py;
@@ -243,6 +231,7 @@ posicionar_player = function() {
 	camera_set_view_pos(_cam, clamp(_px - _cw * 0.5, 0, room_width - _cw), clamp(_py - _ch * 0.5, 0, room_height - _ch));
 }
 
+gerar_layout();
 posicionar_player();
 
 if (global.mostrar_historia) {

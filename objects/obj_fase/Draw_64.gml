@@ -32,7 +32,7 @@ if (estado == "historia") {
 		draw_text_transformed(_w * 0.5, _h * 0.86, _prompt, 0.4, 0.4, 0);
 	}
 } else {
-	var _l1 = "FASE " + string(global.capitulo) + " - " + dados.titulo_curto + " | " + (eh_sala_boss ? "CHEFE" : ("SALA " + string(global.sala) + "/" + string(SALAS_POR_CAPITULO)));
+	var _l1 = "FASE " + string(global.capitulo) + " - " + dados.titulo_curto + " | NIVEL " + string(global.sala) + "/" + string(SALAS_POR_CAPITULO + 1) + (eh_sala_boss ? " - CHEFE" : "");
 	var _l2 = objetivo_texto();
 	var _bw = max(string_width(_l1) * 0.32, string_width(_l2) * 0.28) + 24;
 	
