@@ -16,7 +16,7 @@ if (vidas <= 0) {
 var _iluminado_pela_lanterna = false;
 if (instance_exists(obj_player)) {
 	var _l = obj_player.arma;
-	if (instance_exists(_l)) {
+	if (instance_exists(_l) && _l.object_index == obj_lanterna && _l.segurada) {
 		var _dist = point_distance(_l.x, _l.y, x, y);
 		var _ang_para_boss = point_direction(_l.x, _l.y, x, y);
 		var _diff_ang = abs(angle_difference(_l.image_angle, _ang_para_boss));

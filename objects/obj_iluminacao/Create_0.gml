@@ -14,7 +14,7 @@ luz_circular = function(_obj, _radius) {
 luz_cone_lanterna = function(_alcance, _abertura_graus) {
 	if (!instance_exists(obj_player)) return;
 	var _l = obj_player.arma;
-	if (!instance_exists(_l)) return;
+	if (!instance_exists(_l) || _l.object_index != obj_lanterna || !_l.segurada) return;
 	
 	_alcance *= global.mult_luz;
 	var _x = _l.x;
@@ -28,4 +28,12 @@ luz_cone_lanterna = function(_alcance, _abertura_graus) {
 	var _y2 = _y + lengthdir_y(_alcance, _dir + _meia_abertura);
 	
 	draw_triangle(_x, _y, _x1, _y1, _x2, _y2, false);
+}
+
+luz_lanternas = function(_r_mao, _r_chao) {
+	with (obj_lanterna) { if (acesa) draw_circle(x, y, (segurada ? _r_mao : _r_chao) + random(1.5), false); }
+}
+
+luz_porta = function(_r) {
+	with (obj_porta) { if (aberta) draw_circle(x, y + 30, _r, false); }
 }

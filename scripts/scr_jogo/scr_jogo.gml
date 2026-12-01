@@ -14,8 +14,10 @@ function jogo_novo() {
 	global.vida_max = 3;
 	global.life = 3;
 	global.pontos = 0;
+	global.papel = 0;
 	global.mult_cadencia = 1;
 	global.mult_luz = 1;
+	global.mult_dano = 1;
 	global.bonus_vel = 0;
 	global.mostrar_historia = true;
 	global.upgrade_pendente = false;
@@ -30,7 +32,9 @@ function capitulo_dados(_cap) {
 			return {
 				idade: 4,
 				titulo: "4 ANOS - O MEDO DO ESCURO",
-				texto: "Toda noite, quando a luz do corredor se apaga,\nas sombras do quarto ganham vida.\nE dentro do armario, alguma coisa espera.\n\nWASD: andar   MOUSE: mirar e atirar luz   ESC: pausar",
+				titulo_curto: "4 ANOS",
+				boss_nome: "MONSTRO DO ARMARIO",
+				texto: "Toda noite, quando a luz do corredor se apaga,\nas sombras do quarto ganham vida.\n\nACENDA AS 4 LANTERNAS DOS CANTOS COM TIROS DE LUZ.\nMOUSE ESQ: atirar luz    Q / MOUSE DIR: arremessar lanterna\nCom as maos vazias, pegue qualquer lanterna acesa.",
 				escuridao: 0.95,
 				cor_fundo: c_white,
 				tipos: ["fantasma"],
@@ -41,7 +45,9 @@ function capitulo_dados(_cap) {
 			return {
 				idade: 8,
 				titulo: "8 ANOS - O MEDO DA ESCOLA",
-				texto: "As luzes do quarto ja nao assustam mais.\nMas agora existe um monstro diferente na mesa da cozinha:\nas notas vermelhas e o som das brigas la fora.\n\nPasse pelas anotacoes e enfrente o desafio final: A Prova.",
+				titulo_curto: "8 ANOS",
+				boss_nome: "A PROVA",
+				texto: "As luzes do quarto ja nao assustam mais.\nAgora o monstro sao as notas vermelhas e as brigas la fora.\n\nFIQUE SOBRE AS QUESTOES PARA RESOLVE-LAS.\nMOUSE ESQ: riscar com o lapis    MOUSE DIR: aviao de papel\nSimbolos derrotados soltam folhas de papel.",
 				escuridao: 0,
 				cor_fundo: make_color_rgb(190, 205, 255),
 				tipos: ["nota", "nota", "borracha"],
@@ -52,11 +58,13 @@ function capitulo_dados(_cap) {
 			return {
 				idade: 12,
 				titulo: "12 ANOS - O REFLEXO",
-				texto: "O espelho virou um inimigo.\nComentarios, olhares e pensamentos ruins\nseguem voce por todo lado.\n\nDesvie do que dizem e chegue a raiz do problema: ele mesmo.",
-				escuridao: 0.55,
+				titulo_curto: "12 ANOS",
+				boss_nome: "ELE MESMO",
+				texto: "O espelho virou um inimigo, e as vozes de casa nao param.\nVoce mesmo parece estar contra voce.\n\nQUEBRE OS ESPELHOS ESCUROS.\nMOUSE ESQ: lancar/chamar escudo    MOUSE DIR: aparar xingamentos",
+				escuridao: 0,
 				cor_fundo: make_color_rgb(200, 160, 230),
-				tipos: ["comentario", "pensamento"],
-				inimigos_base: 4,
+				tipos: ["clone"],
+				inimigos_base: 0,
 				boss: obj_boss_espelho
 			};
 	}
@@ -66,7 +74,7 @@ function upgrades_lista() {
 	return [
 		{ chave: "coracao", texto: "+1 CORACAO MAXIMO" },
 		{ chave: "cadencia", texto: "LANTERNA DISPARA MAIS RAPIDO" },
-		{ chave: "luz", texto: "LUZ MAIS FORTE (CONE MAIOR)" },
+		{ chave: "dano", texto: "ATAQUES MAIS FORTES" },
 		{ chave: "velocidade", texto: "CORRER MAIS RAPIDO" }
 	];
 }
@@ -84,24 +92,57 @@ function upgrade_aplicar(_up) {
 		case "coracao": global.vida_max = min(global.vida_max + 1, 6); global.life = global.vida_max; break;
 		case "cadencia": global.mult_cadencia *= 0.75; break;
 		case "luz": global.mult_luz *= 1.25; break;
+		case "dano": global.mult_dano *= 1.25; break;
 		case "velocidade": global.bonus_vel += 0.6; break;
 	}
 	if (instance_exists(obj_player)) {
 		obj_player.spd = VEL_PLAYER_BASE + global.bonus_vel;
-		if (instance_exists(obj_player.arma)) obj_player.arma.espera_tiro = ESPERA_TIRO_BASE * global.mult_cadencia;
 	}
 }
 
-function dano_player(_x, _y, _forca) {
+function dano_player(_x, _y, _forca, _dano = 1) {
 	if (!instance_exists(obj_player)) return;
 	if (global.congelado) return;
-	if (obj_player.invuln > 0) return;
 	var _dir = point_direction(_x, _y, obj_player.x, obj_player.y);
+	if (point_distance(0, 0, obj_player.kb_x, obj_player.kb_y) < 2) {
+		obj_player.kb_x = lengthdir_x(_forca, _dir);
+		obj_player.kb_y = lengthdir_y(_forca, _dir);
+	}
+	if (obj_player.invuln > 0) return;
 	obj_player.invuln = 1.2 * game_get_speed(gamespeed_fps);
-	obj_player.kb_x = lengthdir_x(_forca, _dir);
-	obj_player.kb_y = lengthdir_y(_forca, _dir);
-	global.life--;
+	global.life = max(0, global.life - _dano);
 	audio_play_sound(snd_hit, 1, false);
+}
+
+function dano_inimigo(_inst, _dano, _dir_kb = -1, _forca_kb = 0) {
+	if (!instance_exists(_inst)) return;
+	with (_inst) {
+		if (object_index == obj_boss_armario && estado == "escondido") {
+			estado = "revelado";
+			timer_estado = 1.2 * game_get_speed(gamespeed_fps);
+		}
+		if (variable_instance_exists(id, "vidas")) vidas -= _dano;
+		if (variable_instance_exists(id, "flash")) flash = 6;
+		if (_dir_kb >= 0 && _forca_kb > 0 && (object_index == obj_enemy_ghost || object_index == obj_clone)) {
+			var _nx = x + lengthdir_x(_forca_kb, _dir_kb);
+			var _ny = y + lengthdir_y(_forca_kb, _dir_kb);
+			if (!place_meeting(_nx, _ny, obj_wall)) { x = _nx; y = _ny; }
+		}
+	}
+	global.pontos += 5;
+	audio_play_sound(snd_hit, 1, false);
+}
+
+function inimigo_falar(_x, _y, _dir, _vel) {
+	var _b = instance_create_layer(_x, _y, "Instances", obj_fala_ruim);
+	_b.direction = _dir;
+	_b.speed = _vel;
+	return _b;
+}
+
+function grawlix() {
+	var _l = ["&%@*$", "$&@", "!%$*", "&%*@!$", "&%@$!", "*$!", "!*$&%@"];
+	return _l[irandom(array_length(_l) - 1)];
 }
 
 function inimigo_atirar(_x, _y, _dir, _vel) {
