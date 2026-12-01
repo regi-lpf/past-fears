@@ -18,16 +18,28 @@ destino_x = x;
 destino_y = y;
 timer_estado = 2 * _fps;
 
+desenha_simbolo = false;
+simbolo = "";
+forca_kb = 6;
+dano = 1;
+solta_papel = false;
+flash = 0;
+
 configurar = function(_tipo) {
 	tipo = _tipo;
 	switch (_tipo) {
 		case "nota":
-			sprite_index = spr_numero1;
+			sprite_index = spr_enemy_eraser;
+			desenha_simbolo = true;
+			simbolo = choose("+", "-", "x", "/");
 			cor_base = c_red;
 			vidas = 3;
-			spd = 1.7;
+			spd = 1.9;
 			escala = 2;
-			raio_visao = 260;
+			raio_visao = 280;
+			forca_kb = 14;
+			dano = 1;
+			solta_papel = true;
 		break;
 		case "borracha":
 			sprite_index = spr_enemy_eraser;
@@ -36,6 +48,8 @@ configurar = function(_tipo) {
 			spd = 1.0;
 			escala = 2.5;
 			raio_visao = 200;
+			dano = 2.5;
+			forca_kb = 6;
 		break;
 		case "comentario":
 			sprite_index = spr_enemy_ghost;

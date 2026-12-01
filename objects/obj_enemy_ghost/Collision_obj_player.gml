@@ -1,1 +1,1 @@
-dano_player(x, y, 6);
+dano_player(x, y, forca_kb, dano);

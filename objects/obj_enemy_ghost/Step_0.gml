@@ -3,6 +3,7 @@ if (delay_dano > 0) delay_dano--;
 if (vidas <= 0) {
 	global.pontos += 20;
 	audio_play_sound(snd_death, 1, false);
+	if (solta_papel) instance_create_layer(x, y, "Instances", obj_papel);
 	instance_destroy();
 	exit;
 }
@@ -18,6 +19,7 @@ if (instance_exists(obj_player)) {
 }
 
 estado();
+if (flash > 0) { flash--; image_blend = c_white; } else image_blend = cor_base;
 
 if (atira && instance_exists(obj_player)) {
 	timer_tiro--;
