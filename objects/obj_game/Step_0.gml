@@ -7,3 +7,8 @@ if (room == rm_sala1) {
 		room_goto(rm_menu);
 	}
 }
+if (room == rm_gameover && keyboard_check_pressed(ord("R"))) {
+	audio_play_sound(snd_menuclick, 1, false);
+	jogo_novo();
+	room_goto(rm_sala1);
+}
