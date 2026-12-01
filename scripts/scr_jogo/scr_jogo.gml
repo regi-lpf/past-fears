@@ -59,7 +59,7 @@ function capitulo_dados(_cap) {
 				idade: 12,
 				titulo: "12 ANOS - O REFLEXO",
 				titulo_curto: "12 ANOS",
-				boss_nome: "ELE MESMO",
+				boss_nome: "VOCE MESMO",
 				texto: "O espelho virou um inimigo, e as vozes de casa nao param.\nVoce mesmo parece estar contra voce.\n\nQUEBRE OS ESPELHOS ESCUROS.\nMOUSE ESQ: lancar/chamar escudo    MOUSE DIR: aparar xingamentos",
 				escuridao: 0,
 				cor_fundo: make_color_rgb(200, 160, 230),

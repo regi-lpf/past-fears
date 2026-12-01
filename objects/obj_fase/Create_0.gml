@@ -205,6 +205,7 @@ proxima_sala = function() {
 			opcoes_upgrade = [];
 			saindo = false;
 			fade_alpha = 0;
+			if (instance_exists(porta)) porta.aberta = false;
 			return;
 		}
 		global.life = global.vida_max;

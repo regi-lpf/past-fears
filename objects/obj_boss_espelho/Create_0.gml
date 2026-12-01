@@ -9,7 +9,7 @@ image_yscale = 3;
 
 vidas_max = 28;
 vidas = vidas_max;
-nome = "ELE MESMO";
+nome = "VOCE MESMO";
 
 flash = 0;
 timer_tiro = 1.5 * _fps;
