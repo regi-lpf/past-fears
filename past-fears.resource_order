@@ -7,6 +7,7 @@
     {"name":"enemy","order":2,"path":"folders/Sprites/enemy.yy",},
     {"name":"hud","order":5,"path":"folders/Sprites/hud.yy",},
     {"name":"menus","order":4,"path":"folders/Sprites/menus.yy",},
+    {"name":"game_over","order":8,"path":"folders/Sprites/menus/game_over.yy",},
     {"name":"inicial","order":5,"path":"folders/Sprites/menus/inicial.yy",},
     {"name":"options","order":7,"path":"folders/Sprites/menus/options.yy",},
     {"name":"pause","order":6,"path":"folders/Sprites/menus/pause.yy",},

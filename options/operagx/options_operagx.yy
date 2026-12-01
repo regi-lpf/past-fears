@@ -9,7 +9,7 @@
   "option_operagx_internalShareUrl":"https://gx.games/games/py4izv/past-fears/tracks/a6ae4789-6be5-467e-b36f-a9d99f43e24d/",
   "option_operagx_interpolate_pixels":true,
   "option_operagx_mod_editUrl":"",
-  "option_operagx_mod_game_name":"REGIS202DP",
+  "option_operagx_mod_game_name":"past-fears",
   "option_operagx_mod_guid":"",
   "option_operagx_mod_internalShareUrl":"",
   "option_operagx_mod_next_version":"1.0.0.0",
