@@ -19,7 +19,7 @@ if (estado == "combate") {
 			if (array_length(lista_inimigos) > 0 && instance_number(obj_enemy_ghost) < array_length(lista_inimigos)) {
 				spawn_inimigo(tipo_aleatorio());
 			}
-			timer_spawn = 7 * _fps;
+			timer_spawn = 4 * _fps;
 		}
 	}
 	if (global.capitulo == 3 && global.sala >= 2) {

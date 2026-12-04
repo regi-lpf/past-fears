@@ -227,3 +227,4 @@ global.foto_pausa = -1;
 global.sala_retorno_opcoes = rm_menu;
 jogo_novo();
 recorde_carregar();
+game_set_speed(60, gamespeed_fps);
