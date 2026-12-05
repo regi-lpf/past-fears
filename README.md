@@ -46,7 +46,8 @@ Cada capítulo possui três níveis: dois de progressão e um confronto final.
 
 ## Executar o projeto
 
-O projeto pode ser aberto pelo GameMaker Studio 2. Consulte o [guia de desenvolvimento](docs/DEVELOPMENT.md) para instruções de execução, organização do código e edição de recursos.
+O jogo pode ser acessado via [GX Games](https://gx.games/games/py4izv/past-fears/), ou instalado através do executável listado em [Releases](https://github.com/regi-lpf/past-fears/releases). 
+O projeto também pode ser aberto pelo GameMaker Studio 2. Consulte o [guia de desenvolvimento](docs/DEVELOPMENT.md) para instruções de execução, organização do código e edição de recursos.
 
 ## Equipe
 
