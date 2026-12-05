@@ -1,17 +1,17 @@
 # Past Fears
 
 **Past Fears** é um jogo 2D *top-down* de ação em arena com elementos *roguelike-lite* e *RPG-lite*. Desenvolvido em **GameMaker Studio 2** como projeto da disciplina de Desenvolvimento de Projeto do curso Técnico em Informática Integrado ao Ensino Médio do IFC.
-<img width="1365" height="756" alt="image" src="https://github.com/user-attachments/assets/4c39fcc8-4140-4134-aede-453702a6a3ce" />
+<img href="https://gx.games/games/py4izv/past-fears/" width="1365" height="756" alt="image" src="https://github.com/user-attachments/assets/4c39fcc8-4140-4134-aede-453702a6a3ce" />
 
 ## Sobre o jogo
 
 Uma criança precisa enfrentar seus medos e traumas ao longo de três fases da vida. Cada capítulo representa uma idade, com uma arena, uma arma, desafios e um chefe próprios. A jornada é uma representação simbólica de como esses medos afetam o crescimento do protagonista — e de seu caminho até a autoaceitação.
-<img width="1354" height="755" alt="image" src="https://github.com/user-attachments/assets/6583ad95-5a77-4165-a664-1f82f98c5d7b" />
+<img href="https://gx.games/games/py4izv/past-fears/" width="1354" height="755" alt="image" src="https://github.com/user-attachments/assets/6583ad95-5a77-4165-a664-1f82f98c5d7b" />
 
 ## Jogabilidade
 
 Enfrente ondas de inimigos, cumpra o objetivo de cada sala e avance pelas arenas até chegar ao chefe do capítulo.
-<img width="1364" height="750" alt="image" src="https://github.com/user-attachments/assets/78c47d6a-285e-45bf-90ba-24801c8cdb39" />
+<img href="https://gx.games/games/py4izv/past-fears/" width="1364" height="750" alt="image" src="https://github.com/user-attachments/assets/78c47d6a-285e-45bf-90ba-24801c8cdb39" />
 
 
 - **Combate em arena:** cada sala apresenta desafios e combinações de inimigos diferentes.
