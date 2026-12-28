@@ -32,6 +32,16 @@ luz_circular(obj_tiro_luz, 48);
 luz_circular(obj_tiro_inimigo, 14);
 luz_cone_lanterna(210, 56);
 
+// Recortar a penumbra com o próprio sprite, sem revelar o chão ao redor.
+with (obj_enemy_sombra) {
+	draw_sprite_ext(sprite_index, image_index, x, y, image_xscale, image_yscale, 0, c_white, 0.52);
+	// Os olhos sobem dois pixels no segundo quadro.
+	var _olhos_y = y + (floor(image_index) == 1 ? -1 : 1);
+	draw_set_alpha(0.65);
+	draw_circle(x - 8 * image_xscale, _olhos_y, 4, false);
+	draw_circle(x + 2 * image_xscale, _olhos_y, 4, false);
+}
+
 // Resetando estados de desenho
 draw_set_alpha(1);
 gpu_set_blendmode(bm_normal);

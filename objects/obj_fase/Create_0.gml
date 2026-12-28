@@ -207,3 +207,12 @@ posicionar_player = function() {
 
 posicionar_player();
 iniciar_combate();
+
+if (eh_sala_boss) {
+	// O acompanhamento automático recentraria a vista apenas no jogador.
+	camera_set_view_target(view_camera[0], -1);
+	largura_base = camera_get_view_width(view_camera[0]);
+	proporcao = largura_base / camera_get_view_height(view_camera[0]);
+	altura_hud = 80;
+	primeiro_quadro = true;
+}
