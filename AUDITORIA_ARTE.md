@@ -4,7 +4,16 @@ A pixel art do protagonista, do fantasma e da lanterna define a linguagem visual
 
 [Abrir a prancha dos 59 sprites](REFERENCIAS_ARTE.html) no navegador. O botão de ampliação alterna entre 4×, 1× e 2×. Compare cada figura sobre os três fundos. Use “Só alterados” para filtrar a seleção e “Arte atual” para alternar entre as versões. As setas avançam pelos frames dos recursos alterados, sem os efeitos de iluminação do jogo.
 
-## Resultado da revisão
+## Versão 1.0.1.5
+
+A segunda rodada atualizou 15 sprites, incluindo a sombra já revisada, com 53 frames. Ao todo, 39 dos 59 recursos receberam arte nova desde o início da normalização. Use o botão **Animar** na prancha para conferir os ciclos desta rodada. A velocidade de reprodução no jogo também depende do objeto.
+
+- A protagonista respira e pisca em repouso. Os passos e o cabelo preservam a direção de movimento.
+- A lanterna tem quatro momentos de chama. O fantasma flutua e a sombra mantém só os olhos vermelhos visíveis sob a camada escura.
+- A prova tem quatro frames com variação da dobra e do carimbo. O papel, os corações, o número e os cartões acompanham a paleta dos demais objetos.
+- A caligrafia dos menus, os cenários de fundo e os recursos técnicos foram preservados.
+
+## Primeira rodada de normalização
 
 Foram redesenhados 25 dos 59 sprites, com 48 frames. Esse total inclui o clone e a sombra, concluídos antes da revisão dos demais grupos. Os 34 recursos restantes mantêm a arte da revisão de referência.
 
@@ -60,19 +69,19 @@ Cada grupo inclui peças de comparação. Redesenhar apenas o que destoar ao lad
 
 ## Inventário
 
-Os 59 nomes, dimensões e contagens de frames correspondem à revisão [master · a087ff5](https://github.com/regi-lpf/past-fears/tree/a087ff5578a8607307fefb05985ec90a9cef07df).
+Os nomes e as dimensões seguem a revisão [master · a087ff5](https://github.com/regi-lpf/past-fears/tree/a087ff5578a8607307fefb05985ec90a9cef07df). A coluna de frames reflete a versão 1.0.1.5.
 
 ### Referências de pixel art
 
 | Sprite | Dimensões (px) | Frames | Arte |
 | --- | :---: | ---: | --- |
-| `spr_player_idle` | 32 × 32 | 1 | Preservado |
-| `spr_player_downwalk` | 32 × 32 | 2 | Preservado |
-| `spr_player_hwalk` | 32 × 32 | 2 | Preservado |
-| `spr_player_upwalk` | 32 × 32 | 2 | Preservado |
-| `spr_player2_hwalk` | 39 × 39 | 4 | Preservado |
-| `spr_enemy_ghost` | 32 × 32 | 5 | Preservado |
-| `spr_lanterna` | 32 × 32 | 1 | Preservado |
+| `spr_player_idle` | 32 × 32 | 8 | Atualizado |
+| `spr_player_downwalk` | 32 × 32 | 2 | Atualizado |
+| `spr_player_hwalk` | 32 × 32 | 2 | Atualizado |
+| `spr_player_upwalk` | 32 × 32 | 2 | Atualizado |
+| `spr_player2_hwalk` | 39 × 39 | 4 | Atualizado |
+| `spr_enemy_ghost` | 32 × 32 | 5 | Atualizado |
+| `spr_lanterna` | 32 × 32 | 4 | Atualizado |
 
 ### 01 · Personagens e inimigos
 
@@ -93,10 +102,10 @@ Os 59 nomes, dimensões e contagens de frames correspondem à revisão [master �
 | `spr_enemy_borracha` | 44 × 30 | 2 | Atualizado |
 | `spr_enemy_simbolo` | 32 × 32 | 4 | Atualizado |
 | `spr_aviao_papel` | 24 × 20 | 1 | Atualizado |
-| `spr_papel` | 16 × 20 | 2 | Preservado |
+| `spr_papel` | 16 × 20 | 2 | Atualizado |
 | `spr_lapis` | 36 × 12 | 1 | Atualizado |
 | `spr_questao` | 68 × 68 | 2 | Atualizado |
-| `spr_boss_prova` | 154 × 192 | 1 | Preservado |
+| `spr_boss_prova` | 154 × 192 | 4 | Atualizado |
 | `spr_fala_ruim` | 96 × 44 | 2 | Atualizado |
 
 ### 03 · Combate
@@ -123,11 +132,11 @@ Os 59 nomes, dimensões e contagens de frames correspondem à revisão [master �
 
 | Sprite | Dimensões (px) | Frames | Arte |
 | --- | :---: | ---: | --- |
-| `spr_heart` | 64 × 64 | 4 | Preservado |
-| `spr_heart2` | 64 × 64 | 4 | Preservado |
-| `spr_heart3` | 64 × 64 | 4 | Preservado |
-| `spr_numero1` | 20 × 20 | 2 | Preservado |
-| `spr_card_upgrade` | 480 × 130 | 3 | Preservado |
+| `spr_heart` | 64 × 64 | 4 | Atualizado |
+| `spr_heart2` | 64 × 64 | 4 | Atualizado |
+| `spr_heart3` | 64 × 64 | 4 | Atualizado |
+| `spr_numero1` | 20 × 20 | 2 | Atualizado |
+| `spr_card_upgrade` | 480 × 130 | 3 | Atualizado |
 | `spr_slider` | 350 × 197 | 1 | Atualizado |
 | `spr_marcador` | 48 × 48 | 1 | Atualizado |
 | `spr_menu_title` | 1366 × 768 | 3 | Preservado |
