@@ -17,7 +17,7 @@
   "option_operagx_mod_team_id":"",
   "option_operagx_mod_team_name":"",
   "option_operagx_mod_version":"1.0.0.0",
-  "option_operagx_next_version":"1.0.1.3",
+  "option_operagx_next_version":"1.0.1.5",
   "option_operagx_publicShareUrl":"https://gx.games/games/py4izv/past-fears/",
   "option_operagx_scale":0,
   "option_operagx_team_id":"3f7c5afc-6a96-45d8-a91f-d3cce6e40db7",
