@@ -208,6 +208,9 @@ posicionar_player = function() {
 posicionar_player();
 iniciar_combate();
 
+// O efeito fica entre o piso e as paredes, sob a iluminação.
+instance_create_depth(0, 0, layer_get_depth("Background") - 1, obj_fundo_animado);
+
 if (eh_sala_boss) {
 	// O acompanhamento automático recentraria a vista apenas no jogador.
 	camera_set_view_target(view_camera[0], -1);

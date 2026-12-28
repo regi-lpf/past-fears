@@ -4,6 +4,14 @@ A pixel art do protagonista, do fantasma e da lanterna define a linguagem visual
 
 [Abrir a prancha dos 59 sprites](REFERENCIAS_ARTE.html) no navegador. O botão de ampliação alterna entre 4×, 1× e 2×. Compare cada figura sobre os três fundos. Use “Só alterados” para filtrar a seleção e “Arte atual” para alternar entre as versões. As setas avançam pelos frames dos recursos alterados, sem os efeitos de iluminação do jogo.
 
+## Fundos dos capítulos
+
+Os três fundos em 1280 × 720 elevam o total para 42 sprites atualizados. Cada piso usa uma imagem estática e uma animação desenhada por `obj_fundo_animado` a 10 passos por segundo. O efeito fica entre o fundo e as paredes, abaixo dos personagens e da iluminação.
+
+- **Quarto.** Tábuas de madeira com veios, juntas e pregos. A luz da lanterna revela partículas de poeira.
+- **Escola.** Papel azul-claro com pauta, margem vermelha e rabiscos. Pequenos traços de lápis aparecem e se apagam entre as linhas.
+- **Espelho.** Ladrilhos violetas com reflexos diagonais que percorrem o interior de algumas peças.
+
 ## Versão 1.0.1.5
 
 A segunda rodada atualizou 15 sprites, incluindo a sombra já revisada, com 53 frames. Ao todo, 39 dos 59 recursos receberam arte nova desde o início da normalização. Use o botão **Animar** na prancha para conferir os ciclos desta rodada. A velocidade de reprodução no jogo também depende do objeto.
@@ -156,9 +164,9 @@ Os nomes e as dimensões seguem a revisão [master · a087ff5](https://github.co
 
 | Sprite | Dimensões (px) | Frames | Arte |
 | --- | :---: | ---: | --- |
-| `spr_bg_cap1` | 1280 × 720 | 1 | Preservado |
-| `spr_bg_cap2` | 1280 × 720 | 1 | Preservado |
-| `spr_bg_cap3` | 1280 × 720 | 1 | Preservado |
+| `spr_bg_cap1` | 1280 × 720 | 1 | Atualizado |
+| `spr_bg_cap2` | 1280 × 720 | 1 | Atualizado |
+| `spr_bg_cap3` | 1280 × 720 | 1 | Atualizado |
 | `spr_room` | 1280 × 720 | 1 | Preservado |
 | `Sprite26` | 32 × 32 | 1 | Preservado |
 | `Sprite28` | 438 × 180 | 1 | Preservado |
